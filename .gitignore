@@ -1,25 +1,14 @@
-
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 *.pem
 *.key
-
-# Python environments
 .venv/
 venv/
-env/
 __pycache__/
 *.pyc
-
-# IDE and system files
 .vscode/
 .idea/
-.DS_Store
-
-# Private uploaded documents
-uploads/*
-!uploads/.gitkeep
-
+uploads/
+data/audit.db
