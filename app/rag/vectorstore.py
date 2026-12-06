@@ -1,5 +1,6 @@
 import time
 from pinecone import Pinecone , ServerlessSpec
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_openai import OpenAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from app.core.config import get_settings
@@ -47,12 +48,16 @@ def get_embedding_dimension(model_name: str | None = None) -> int:
 def get_embeddings():
     global _embeddings
     if _embeddings is None:
-        if not settings.openai_api_key:
-            raise RuntimeError("OPENAI_API_KEY is missing")
-        _embeddings = OpenAIEmbeddings(
-            model=settings.embedding_model,
-            api_key=settings.openai_api_key,
-        )
+        model_name = (settings.embedding_model or "").strip()
+        if "text-embedding-" in model_name.lower():
+            if not settings.openai_api_key:
+                raise RuntimeError("OPENAI_API_KEY is missing for OpenAI embeddings")
+            _embeddings = OpenAIEmbeddings(
+                model=model_name,
+                api_key=settings.openai_api_key,
+            )
+        else:
+            _embeddings = HuggingFaceEmbeddings(model_name=model_name)
     return _embeddings
 
 
