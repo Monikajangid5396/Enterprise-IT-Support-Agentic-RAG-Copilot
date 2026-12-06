@@ -1,7 +1,7 @@
 import logging
+from pathlib import Path
 from typing import Literal
 from langchain_groq import ChatGroq
-from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from langgraph.graph import StateGraph, START, END
 from app.core.config import get_settings
@@ -24,6 +24,8 @@ def llm():
                 api_key=settings.groq_api_key,
             )
         elif settings.openai_api_key:
+            from langchain_openai import ChatOpenAI
+
             _llm = ChatOpenAI(
                 model=settings.openai_model,
                 temperature=0,
@@ -146,7 +148,7 @@ Question: {state['question']}\n\nPrivate KB:\n{context}
         src = d.metadata.get("source", "Private KB")
         if src not in seen:
             seen.add(src)
-            citations.append({"title": src.split("/")[-1], "url": "", "type": "private_kb"})
+            citations.append({"title": Path(src).name or src, "url": "", "type": "private_kb"})
     return {"answer": answer, "source_used": "private_kb", "citations": citations, "trace": add_trace(state, "Answer generation → PRIVATE KB")}
 
 def generate_from_web(state: AgentState):

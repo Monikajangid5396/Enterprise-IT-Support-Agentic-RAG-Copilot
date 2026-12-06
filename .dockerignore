@@ -1,4 +1,5 @@
 .env
+.env.*
 .git
 .gitignore
 .vscode
@@ -8,7 +9,18 @@ __pycache__
 *.pyd
 venv
 .venv
+.venv-frontend
 env
 .pytest_cache
 tests
+docs
+Agentic-RAG-demo
+uploads
+data/*.db
 *.log
+README.md
+steps.md
+create_project.py
+streamlit_app.py
+requirements-frontend.txt
+render.yaml

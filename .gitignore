@@ -6,6 +6,7 @@
 secrets/
 credentials/
 .venv/
+.venv-frontend/
 venv/
 env/
 __pycache__/
